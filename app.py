@@ -17,6 +17,12 @@ st.markdown("""
 <style>
 .stApp { background: #081219; color: #e9f0f2; font-family: 'Aptos', 'Segoe UI', sans-serif; }
 [data-testid="stSidebar"] { background: #0d1b23; border-right: 1px solid #1b3039; }
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] label span,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li { color:#dce8eb !important; }
 [data-testid="stMetric"] { background: #0e2028; border: 1px solid #203741; padding: 18px 20px; border-radius: 10px; }
 [data-testid="stMetricLabel"] { color: #8ca8b1; }
 [data-testid="stMetricValue"] { color: #e9f4f5; font-family: 'DM Mono', monospace; }

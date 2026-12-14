@@ -22,7 +22,6 @@ st.markdown("""
 [data-testid="stMetricValue"] { color: #e9f4f5; font-family: 'DM Mono', monospace; }
 h1,h2,h3 { letter-spacing: -0.035em; }
 .eyebrow { color:#45d7ba; font: 500 11px 'DM Mono',monospace; letter-spacing:.15em; text-transform:uppercase; }
-.data-banner { background:#251f12; border:1px solid #68512a; border-left:3px solid #eab84e; padding:12px 16px; border-radius:6px; color:#f0dba7; margin:10px 0 20px; font-size:13px; }
 .small-note { color:#90a7ad; font-size:12px; }
 div[data-testid="stPlotlyChart"] { border: 1px solid #203741; border-radius: 10px; overflow: hidden; }
 button[kind="primary"] { background:#1cb99c; border-color:#1cb99c; }
@@ -72,9 +71,6 @@ def heading(kicker: str, title: str, description: str):
     st.title(title)
     st.caption(description)
 
-def provenance():
-    st.markdown('<div class="data-banner"><b>DONNÉES SYNTHÉTIQUES DE DÉMONSTRATION</b> &nbsp; Cette série reproductible ne correspond ni à des mesures météorologiques de Tarfaya ni à la production réelle du parc. Tous les scénarios sont hypothétiques.</div>', unsafe_allow_html=True)
-
 def kpis():
     cols = st.columns(4)
     cols[0].metric("Puissance installée", f"{nombre_fr(metrics['installed_capacity_mw'], 0)} MW")
@@ -97,7 +93,6 @@ def axe_temps_fr(fig, index):
 
 if page == "Vue d’ensemble":
     heading("LABORATOIRE ÉOLIEN DE TARFAYA  /  01", "La performance du parc, simulée.", "Un laboratoire d’ingénierie pour caractériser le vent, modéliser les turbines et simuler la production.")
-    provenance()
     kpis()
     left, right = st.columns([1.55, 1])
     with left:
@@ -270,4 +265,4 @@ else:
     fig.update_layout(height=300);chart(fig)
 
 st.sidebar.divider()
-st.sidebar.caption("LABORATOIRE ÉOLIEN DE TARFAYA · VERSION 01\nDonnées synthétiques · hypothèses de référence modifiables")
+st.sidebar.caption("LABORATOIRE ÉOLIEN DE TARFAYA · VERSION 01\nSérie synthétique · non mesurée · hypothèses modifiables")

@@ -119,7 +119,6 @@ if page == "Vue d’ensemble":
 
 elif page == "Laboratoire du vent":
     heading("LABORATOIRE DE LA RESSOURCE  /  02", "Caractériser la ressource en vent.", "Distributions, directions et saisonnalité calculées à partir de la série horaire synthétique fournie.")
-    provenance()
     a, b = st.columns(2)
     with a:
         st.subheader("Distribution de la vitesse du vent")
@@ -166,7 +165,6 @@ elif page == "Laboratoire du vent":
 
 elif page == "Physique de l’éolienne":
     heading("PHYSIQUE DE L’ÉOLIENNE  /  03", "Du vent à la puissance.", "Courbe de référence consultable, limites de fonctionnement modifiables et correction de densité fondée sur le gaz parfait.")
-    provenance()
     speeds = np.linspace(0, max(30, cut_out + 2), 250)
     base_curve = power_mw(speeds, turbine)
     corrected = power_mw(speeds, turbine, rho)
@@ -182,7 +180,6 @@ elif page == "Physique de l’éolienne":
 
 elif page == "Simulateur de production":
     heading("SIMULATEUR DE PRODUCTION  /  04", "Suivre l’énergie dans le temps.", "Les calculs horaires sont agrégés pour afficher les productions journalière, mensuelle et annuelle.")
-    provenance()
     kpis()
     resolution=st.selectbox("Pas de temps",["Horaire","Journalier","Mensuel"])
     freq={"Horaire":"h","Journalier":"D","Mensuel":"MS"}[resolution]
@@ -203,7 +200,6 @@ elif page == "Simulateur de production":
 
 elif page == "ET SI… ?":
     heading("SCÉNARIOS « ET SI… ? »  /  05", "Modifiez les conditions.", "Testez un point de fonctionnement instantané ou comparez un scénario hypothétique sur toute l’année synthétique.")
-    provenance()
     instant, historical=st.tabs(["Essai instantané sur une turbine","Scénario sur la série temporelle"])
     with instant:
         st.markdown("#### Point de fonctionnement de la turbine")
@@ -242,7 +238,6 @@ elif page == "ET SI… ?":
 
 else:
     heading("PERFORMANCE ET PERTES  /  06", "Analyser les pertes de production.", "Distinguez le potentiel brut des pertes de disponibilité et électriques. Les pertes de sillage nécessitent des données de site supplémentaires et ne sont pas estimées.")
-    provenance()
     gross=float(sim.gross_farm_power_mw.sum())
     avail_energy=float(sim.available_power_mw.sum())
     net=float(sim.net_energy_mwh.sum())

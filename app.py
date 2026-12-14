@@ -21,6 +21,7 @@ st.markdown("""
 [data-testid="stMetricLabel"] { color: #8ca8b1; }
 [data-testid="stMetricValue"] { color: #e9f4f5; font-family: 'DM Mono', monospace; }
 h1,h2,h3 { letter-spacing: -0.035em; }
+[data-testid="stSidebar"] h1 { color:#e9f4f5 !important; }
 .eyebrow { color:#45d7ba; font: 500 11px 'DM Mono',monospace; letter-spacing:.15em; text-transform:uppercase; }
 .small-note { color:#90a7ad; font-size:12px; }
 div[data-testid="stPlotlyChart"] { border: 1px solid #203741; border-radius: 10px; overflow: hidden; }
